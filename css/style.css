@@ -1,0 +1,152 @@
+/* ==========================================
+   1. STYLING NAVBAR & LOGO (CYBERPUNK STYLE)
+   ========================================== */
+   
+/* Mengubah background navbar jadi biru gelap khas fotomu */
+.navbar.bg-dark {
+    background-color: white !important; 
+}
+.navbar-nav .nav-link {
+    color: rgb(217, 30, 125) !important; /* Mengubah jadi warna putih bersih */
+    font-weight: 500;                    /* Membuat teks sedikit lebih tebal */
+}
+
+.navbar-nav .nav-link.active {
+    color: rgb(217, 30, 125) !important; /* Mengubah menu aktif jadi warna Pink Neon */
+}
+
+.navbar-nav .nav-link:hover {
+    color: rgb(0, 102, 204) !important;  /* Mengubah jadi warna Electric Cyan saat di-hover */
+}
+/* Mengatur ukuran logo di dalam navbar */
+.logo-navbar {
+    height: 40px;      
+    width: auto;       
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* Efek logo sedikit membesar saat disentuh */
+.logo-navbar:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   2. STYLING HERO IMAGE STATIS
+   ========================================== */
+.hero-image-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.gambar-hero {
+    height: 500px;        
+    object-fit: cover;    
+    object-position: center;
+    filter: brightness(60%); 
+}
+
+.hero-text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    z-index: 2;
+}
+
+/* ==========================================
+   3. TRADITIONAL FLOAT LAYOUT (3 KOLOM)
+   ========================================== */
+.custom-row-float {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.kolom-3 {
+    float: left;
+    width: 33.33%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* Judul di dalam 3 kotak isi berubah jadi Electric Cyan */
+.kolom-3 h4 {
+    color: rgb(0, 102, 204) !important;
+}
+
+.card-box {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.clear-floating {
+    clear: both;
+}
+
+/* Dekorasi Garis di Bawah Judul Section berubah jadi Pink Neon */
+.judul-section::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: rgb(217, 30, 125);
+    margin: 10px auto 0 auto;
+}
+
+/* ==========================================
+   4. ANIMASI PURE CSS (TANPA JS)
+   ========================================== */
+
+/* Garis bawah berjalan di navbar berubah jadi Pink Neon */
+.menu-animasi {
+    position: relative;
+}
+
+.menu-animasi::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 2px;
+    left: 0;
+    background-color: rgb(217, 30, 125); /* Pink Neon */
+    transition: width 0.3s ease;
+}
+
+.menu-animasi:hover::after {
+    width: 100%;
+}
+
+/* Kotak terangkat & border berubah jadi Pink Neon saat di-hover */
+.kartu-animasi {
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+}
+
+.kartu-animasi:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(217, 30, 125, 0.2); /* Bayangan pink transparan */
+    border-color: rgb(217, 30, 125); /* Border jadi Pink Neon */
+}
+
+/* ==========================================
+   5. RESPONSIVE UNTUK HP (MEDIA QUERY)
+   ========================================== */
+@media (max-width: 768px) {
+    .gambar-hero {
+        height: 300px; 
+    }
+    
+    .hero-text-overlay h1 {
+        font-size: 2rem;
+    }
+    
+    .kolom-3 {
+        width: 100%;
+        float: none; 
+    }
+}
